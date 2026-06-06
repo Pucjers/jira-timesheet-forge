@@ -1,0 +1,6 @@
+node_modules/
+static/timetracker/node_modules/
+static/timetracker/dist/
+.forge/
+*.log
+.DS_Store
