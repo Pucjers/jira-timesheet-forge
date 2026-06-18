@@ -4,3 +4,13 @@ static/timetracker/dist/
 .forge/
 *.log
 .DS_Store
+
+# Local environment and secrets (never commit)
+.env
+.env.*
+*.local
+*.pem
+# Generated files
+coverage/
+.vite/
+*.tsbuildinfo
