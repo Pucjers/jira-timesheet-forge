@@ -1,21 +1,25 @@
 {
   "name": "timetracker-for-jira",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Internal free time-tracking app for Jira Cloud (Forge)",
+  "description": "Internal time reporting and time logging app for Jira Cloud (Atlassian Forge)",
   "license": "UNLICENSED",
   "scripts": {
     "build:ui": "npm --prefix static/timetracker install && npm --prefix static/timetracker run build",
     "deploy": "npm run build:ui && forge deploy",
     "install:dev": "forge install --upgrade",
     "tunnel": "forge tunnel",
-    "lint": "tsc --noEmit -p tsconfig.json"
+    "lint": "tsc --noEmit -p tsconfig.json && npm --prefix static/timetracker run typecheck",
+    "test": "vitest run && npm --prefix static/timetracker test",
+    "test:backend": "vitest run",
+    "check": "npm run lint && npm test && npm --prefix static/timetracker run build"
   },
   "dependencies": {
     "@forge/api": "^4.1.0",
     "@forge/resolver": "^1.6.0"
   },
   "devDependencies": {
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "^5.1.2"
   }
 }
