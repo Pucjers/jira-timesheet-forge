@@ -24,10 +24,29 @@ resources:
     path: static/timetracker/dist
 
 permissions:
+  # OAuth scopes. Every Jira call runs as the current user (api.asUser()), so
+  # Jira's own permissions still decide what each user can see and change.
+  #   read:jira-work  - search issues, read issue fields, worklogs and projects
+  #   read:jira-user  - list users for the user filter, and read the current user's
+  #                     profile via /rest/api/3/myself (account ID, time zone, locale)
+  #   write:jira-work - add, update and delete worklogs (logging time from the app)
+  # read:me (used before 1.0.0) was removed: it covers the Atlassian identity API
+  # (api.atlassian.com/me), which the app never calls.
+  # Changing scopes (adding write:jira-work) requires `forge deploy` and then
+  # `forge install --upgrade`, so the site admin re-consents to the new scope.
   scopes:
     - read:jira-work
     - read:jira-user
-    - read:me
+    - write:jira-work
+  # Content Security Policy relaxation for the Custom UI iframe. Atlaskit
+  # components (react-select, @compiled/emotion styles) inject <style> elements
+  # at runtime, which the default CSP blocks. Scripts, fonts and other assets are
+  # still served only from the bundled resource; nothing loads from a CDN.
+  # Adding an unsafe-* entry is a major version change: like the scope change it
+  # needs `forge deploy` and then `forge install --upgrade` (admin re-consent).
+  content:
+    styles:
+      - 'unsafe-inline'
 
 app:
   runtime:
