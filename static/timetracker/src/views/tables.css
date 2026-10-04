@@ -1,0 +1,501 @@
+/*
+ * Shared look of the timesheet and pivot tables (Jira / Tempo style).
+ * Every colour, spacing and font value is an Atlassian design token with a
+ * light-theme fallback, so Jira's light and dark themes both work.
+ *
+ * Backgrounds: each cell's background-color is its base surface (opaque for
+ * sticky cells, so scrolled content never shows through); weekend shading,
+ * today and row hover are layered on top as background-image gradients.
+ *
+ * The shell sets --tt-table-offset to the space taken above the table (page
+ * header, toolbar, banners) plus the page's bottom padding, measured live, so
+ * the sticky totals row stays inside the viewport when a banner appears.
+ */
+
+.tt-scroll {
+  max-height: max(240px, calc(100vh - var(--tt-table-offset, 200px)));
+  overflow: auto;
+  /* Containing block for the visually hidden .tt-sr texts in plain cells, so
+     they scroll and clip with the table instead of stretching the page. */
+  position: relative;
+  border: 1px solid var(--ds-border, #0B120E24);
+  border-radius: var(--ds-radius-small, 4px);
+  background-color: var(--ds-surface, #FFFFFF);
+  /* Keep keyboard-focused cells clear of the sticky header/column/footer. */
+  scroll-padding: 48px 112px 40px 240px;
+}
+
+.tt-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  font: var(--ds-font-body, normal 400 14px/20px "Atlassian Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif);
+  color: var(--ds-text, #292A2E);
+}
+
+.tt-table th,
+.tt-table td {
+  box-sizing: border-box;
+  padding: 0;
+  height: 36px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ds-border, #0B120E24);
+  background-color: var(--ds-surface, #FFFFFF);
+  background-image: none;
+}
+
+/* ---------- Header ---------- */
+
+.tt-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 44px;
+  padding: var(--ds-space-050, 4px);
+  border-bottom: 2px solid var(--ds-border, #0B120E24);
+  font: var(--ds-font-body-small, normal 400 12px/16px "Atlassian Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif);
+  font-weight: var(--ds-font-weight-semibold, 600);
+  color: var(--ds-text-subtle, #505258);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tt-dayhead-cell {
+  min-width: 56px;
+}
+
+.tt-dayhead {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 16px;
+}
+
+.tt-dayhead-wd {
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--ds-text-subtlest, #6B6E76);
+}
+
+.tt-dayhead-num {
+  font: var(--ds-font-body, normal 400 14px/20px ui-sans-serif, sans-serif);
+  font-weight: var(--ds-font-weight-semibold, 600);
+  color: var(--ds-text, #292A2E);
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-dayhead-month {
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tt-table thead th.is-today {
+  background-image: linear-gradient(var(--ds-background-selected, #E9F2FE), var(--ds-background-selected, #E9F2FE));
+  box-shadow: inset 0 -2px 0 var(--ds-border-selected, #1868DB);
+}
+
+.tt-table thead th.is-today .tt-dayhead-wd,
+.tt-table thead th.is-today .tt-dayhead-num,
+.tt-table thead th.is-today .tt-dayhead-month {
+  color: var(--ds-text-selected, #1868DB);
+  font-weight: var(--ds-font-weight-bold, 700);
+}
+
+.tt-colhead {
+  min-width: 80px;
+  max-width: 160px;
+  text-align: right;
+}
+
+.tt-table thead th.tt-colhead {
+  white-space: normal;
+  text-align: right;
+  padding-right: var(--ds-space-100, 8px);
+}
+
+.tt-colhead-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.tt-table thead th.tt-total-head {
+  text-align: right;
+  padding-right: var(--ds-space-100, 8px);
+}
+
+.tt-total-mark {
+  margin-left: var(--ds-space-025, 2px);
+  color: var(--ds-text-subtlest, #6B6E76);
+}
+
+/* ---------- Sticky first column (row labels) ---------- */
+
+.tt-table .tt-label-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  font-weight: var(--ds-font-weight-regular, 400);
+  border-right: 1px solid var(--ds-border, #0B120E24);
+}
+
+.tt-table thead th.tt-label-col {
+  z-index: 3;
+  text-align: left;
+  padding: 0;
+}
+
+.tt-corner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+  box-sizing: border-box;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 0 var(--ds-space-100, 8px) 0 var(--ds-space-150, 12px);
+}
+
+.tt-corner-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-label {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+  box-sizing: border-box;
+  min-width: 220px;
+  max-width: 360px;
+  min-height: 35px;
+  padding: 0 var(--ds-space-100, 8px) 0 var(--ds-space-050, 4px);
+}
+
+.tt-label--child {
+  padding-left: var(--ds-space-300, 24px);
+}
+
+.tt-chevron {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.tt-label-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-issue-key {
+  font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace);
+  font-size: 12px;
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tt-issue-summary {
+  color: var(--ds-text, #292A2E);
+}
+
+.tt-you {
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--ds-text-subtlest, #6B6E76);
+}
+
+/* ---------- Sticky right total column ---------- */
+
+.tt-table .tt-total-col {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  min-width: 96px;
+  border-left: 1px solid var(--ds-border, #0B120E24);
+  font-weight: var(--ds-font-weight-semibold, 600);
+}
+
+.tt-table thead th.tt-total-col {
+  z-index: 3;
+}
+
+/* ---------- Body ---------- */
+
+.tt-day {
+  min-width: 56px;
+}
+
+.tt-pcell {
+  min-width: 80px;
+  max-width: 160px;
+}
+
+.tt-row--child > th,
+.tt-row--child > td {
+  background-color: var(--ds-surface-sunken, #F8F8F8);
+}
+
+.tt-row--child .tt-label-text {
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tt-table .is-weekend {
+  background-image: linear-gradient(var(--ds-background-neutral, #0515240F), var(--ds-background-neutral, #0515240F));
+}
+
+/* Row hover (whole row, sticky cells included). */
+.tt-row:hover > th,
+.tt-row:hover > td {
+  background-image: linear-gradient(var(--ds-background-neutral-subtle-hovered, #0515240F), var(--ds-background-neutral-subtle-hovered, #0515240F));
+}
+
+.tt-row:hover > .is-weekend {
+  background-image:
+    linear-gradient(var(--ds-background-neutral-subtle-hovered, #0515240F), var(--ds-background-neutral-subtle-hovered, #0515240F)),
+    linear-gradient(var(--ds-background-neutral, #0515240F), var(--ds-background-neutral, #0515240F));
+}
+
+/* Daily status tints (top-level person rows). Text colour stays var(--ds-text). */
+.tt-table .tt-cell.st-missing {
+  background-color: var(--ds-background-danger, #FFECEB);
+}
+
+.tt-table .tt-cell.st-under {
+  background-color: var(--ds-background-warning, #FFF5DB);
+}
+
+.tt-table .tt-cell.st-met {
+  background-color: var(--ds-background-success, #EFFFD6);
+}
+
+.tt-table .tt-cell.st-over {
+  background-color: var(--ds-background-discovery, #F8EEFE);
+}
+
+.tt-table .tt-cell.st-weekend-logged {
+  background-color: var(--ds-background-information, #E9F2FE);
+}
+
+/* Days whose data is not loaded (chunk still loading or failed): a neutral
+   hatch instead of a status colour, so no gap is claimed that may not exist. */
+.tt-table .is-unloaded,
+.tt-row:hover > .is-unloaded {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    var(--ds-background-neutral-hovered, #0B120E24) 6px 7px
+  );
+}
+
+.tt-table .tt-cell.is-unloaded {
+  background-color: var(--ds-surface, #FFFFFF);
+  color: var(--ds-text-subtlest, #6B6E76);
+}
+
+.tt-table tfoot .tt-cell.is-unloaded,
+.tt-row--child > .tt-cell.is-unloaded {
+  background-color: var(--ds-surface-sunken, #F8F8F8);
+}
+
+/* ---------- Footer totals row ---------- */
+
+.tt-table tfoot th,
+.tt-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border-top: 2px solid var(--ds-border, #0B120E24);
+  border-bottom: 0;
+  background-color: var(--ds-surface-sunken, #F8F8F8);
+  font-weight: var(--ds-font-weight-semibold, 600);
+}
+
+.tt-table tfoot .tt-label-col,
+.tt-table tfoot .tt-total-col {
+  z-index: 3;
+}
+
+/* ---------- Cell content ---------- */
+
+.tt-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tt-cell-btn,
+.tt-cell-static {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-050, 4px);
+  width: 100%;
+  min-height: 35px;
+  margin: 0;
+  padding: 0 var(--ds-space-100, 8px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tt-cell-btn {
+  appearance: none;
+  cursor: pointer;
+}
+
+.tt-cell-btn:hover {
+  background-color: var(--ds-background-neutral-subtle-hovered, #0515240F);
+  text-decoration: underline;
+}
+
+.tt-cell-btn:active {
+  background-color: var(--ds-background-neutral-subtle-pressed, #0B120E24);
+}
+
+.tt-cell-btn:focus {
+  outline: none;
+}
+
+.tt-cell-btn:focus-visible {
+  outline: 2px solid var(--ds-border-focused, #4688EC);
+  outline-offset: -2px;
+}
+
+.tt-of {
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--ds-text-subtle, #505258);
+}
+
+/* "+" log-time affordance: shown on hover and when anything in the cell has focus. */
+.tt-day.can-log {
+  position: relative;
+}
+
+.tt-add {
+  position: absolute;
+  top: 50%;
+  left: var(--ds-space-025, 2px);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-small, 3px);
+  background-color: var(--ds-surface-overlay, #FFFFFF);
+  box-shadow: var(--ds-shadow-raised, 0px 1px 1px #1E1F2140, 0px 0px 1px #1E1F214F);
+  color: var(--ds-icon-subtle, #505258);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.tt-day.can-log:hover .tt-add,
+.tt-day.can-log:focus-within .tt-add {
+  opacity: 1;
+}
+
+.tt-add:hover {
+  background-color: var(--ds-surface-overlay-hovered, #F0F1F2);
+  color: var(--ds-icon, #292A2E);
+}
+
+.tt-add:active {
+  background-color: var(--ds-surface-overlay-pressed, #DDDEE1);
+}
+
+.tt-add:focus {
+  outline: none;
+}
+
+.tt-add:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--ds-border-focused, #4688EC);
+  outline-offset: 1px;
+}
+
+/* Visually hidden, read by screen readers. */
+.tt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Status legend ---------- */
+
+.tt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-050, 4px) var(--ds-space-150, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--ds-font-body-small, normal 400 12px/16px "Atlassian Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif);
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tt-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+  margin: 0;
+}
+
+.tt-legend-swatch {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--ds-border, #0B120E24);
+  border-radius: var(--ds-radius-xsmall, 2px);
+}
+
+.tt-legend-swatch.st-missing {
+  background-color: var(--ds-background-danger, #FFECEB);
+  border-color: var(--ds-border-danger, #E2483D);
+}
+
+.tt-legend-swatch.st-under {
+  background-color: var(--ds-background-warning, #FFF5DB);
+  border-color: var(--ds-border-warning, #E06C00);
+}
+
+.tt-legend-swatch.st-met {
+  background-color: var(--ds-background-success, #EFFFD6);
+  border-color: var(--ds-border-success, #6A9A23);
+}
+
+.tt-legend-swatch.st-over {
+  background-color: var(--ds-background-discovery, #F8EEFE);
+  border-color: var(--ds-border-discovery, #AF59E1);
+}
+
+.tt-legend-swatch.st-weekend-logged {
+  background-color: var(--ds-background-information, #E9F2FE);
+  border-color: var(--ds-border-information, #357DE8);
+}
