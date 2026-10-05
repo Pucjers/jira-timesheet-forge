@@ -1,0 +1,264 @@
+/* Dialogs: drill-down, log-time form, issue picker options.
+   Design tokens only, each with a light-theme fallback. */
+
+/* ---- Shared text helpers ---- */
+.tt-dlg-secondary {
+  color: var(--ds-text-subtle, #505258);
+  font-size: 12px;
+}
+.tt-dlg-strong {
+  font-weight: var(--ds-font-weight-semibold, 600);
+}
+.tt-dlg-nowrap {
+  white-space: nowrap;
+}
+.tt-dlg-tabular {
+  font-variant-numeric: tabular-nums;
+}
+.tt-dlg-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.tt-dlg-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.tt-dlg-block {
+  margin-bottom: var(--ds-space-200, 16px);
+}
+
+/* ---- Issue key link (Jira style) ---- */
+.tt-dlg-issue-key {
+  color: var(--ds-link, #1868DB);
+  font-weight: var(--ds-font-weight-medium, 500);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--ds-border-radius-100, 4px);
+}
+.tt-dlg-issue-key:hover {
+  color: var(--ds-link-pressed, #1558BC);
+  text-decoration: underline;
+}
+.tt-dlg-issue-key:focus-visible {
+  outline: 2px solid var(--ds-border-focused, #4688EC);
+  outline-offset: 2px;
+}
+
+/* ---- Text-style button ("Show more") ---- */
+.tt-dlg-link-button {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: var(--ds-space-050, 4px);
+  font: inherit;
+  font-size: 12px;
+  color: var(--ds-link, #1868DB);
+  cursor: pointer;
+  border-radius: var(--ds-border-radius-100, 4px);
+}
+.tt-dlg-link-button:hover {
+  text-decoration: underline;
+}
+.tt-dlg-link-button:focus-visible {
+  outline: 2px solid var(--ds-border-focused, #4688EC);
+  outline-offset: 2px;
+}
+
+/* ---- Drill-down ---- */
+.tt-dlg-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-050, 4px);
+  min-width: 0;
+}
+.tt-dlg-summary {
+  color: var(--ds-text, #292A2E);
+  font-size: 14px;
+}
+.tt-dlg-table-wrap {
+  overflow-x: auto;
+}
+.tt-dlg-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  color: var(--ds-text, #292A2E);
+}
+.tt-dlg-col-date {
+  width: 96px;
+}
+.tt-dlg-col-start {
+  width: 64px;
+}
+.tt-dlg-col-issue {
+  width: 30%;
+}
+.tt-dlg-col-author {
+  width: 15%;
+}
+.tt-dlg-col-duration {
+  width: 88px;
+}
+.tt-dlg-col-actions {
+  width: 72px;
+}
+.tt-dlg-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ds-surface-overlay, #FFFFFF);
+  color: var(--ds-text-subtle, #505258);
+  font-size: 12px;
+  font-weight: var(--ds-font-weight-semibold, 600);
+  text-align: left;
+  padding: var(--ds-space-075, 6px) var(--ds-space-100, 8px);
+  border-bottom: 2px solid var(--ds-border, #0B120E24);
+  white-space: nowrap;
+}
+.tt-dlg-table td {
+  padding: var(--ds-space-075, 6px) var(--ds-space-100, 8px);
+  border-bottom: 1px solid var(--ds-border, #0B120E24);
+  vertical-align: top;
+  line-height: 20px;
+}
+.tt-dlg-table tbody tr:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #0515240F);
+}
+.tt-dlg-table .tt-dlg-num {
+  text-align: right;
+}
+.tt-dlg-row--busy {
+  opacity: 0.5;
+}
+.tt-dlg-issue-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tt-dlg-actions {
+  padding-top: var(--ds-space-025, 2px) !important;
+  padding-bottom: var(--ds-space-025, 2px) !important;
+}
+.tt-dlg-actions-inner {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-050, 4px);
+}
+.tt-dlg-comment {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tt-dlg-comment--clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tt-dlg-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-100, 8px);
+  padding: var(--ds-space-100, 8px) 0;
+}
+.tt-dlg-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-space-150, 12px);
+  padding: var(--ds-space-400, 32px) var(--ds-space-200, 16px);
+  color: var(--ds-text-subtle, #505258);
+  text-align: center;
+}
+.tt-dlg-empty p {
+  margin: 0;
+}
+
+/* ---- Log time form ---- */
+.tt-dlg-form {
+  display: contents;
+}
+.tt-dlg-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-200, 16px);
+  padding-bottom: var(--ds-space-100, 8px);
+}
+.tt-dlg-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tt-dlg-field-row {
+  display: flex;
+  gap: var(--ds-space-200, 16px);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.tt-dlg-field--grow {
+  flex: 1 1 220px;
+}
+.tt-dlg-field--time {
+  flex: 0 1 180px;
+}
+.tt-dlg-label {
+  display: block;
+  margin-bottom: var(--ds-space-050, 4px);
+  color: var(--ds-text-subtle, #505258);
+  font-size: 12px;
+  font-weight: var(--ds-font-weight-semibold, 600);
+  line-height: 16px;
+}
+.tt-dlg-readonly {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-space-100, 8px);
+  min-height: 32px;
+  padding: var(--ds-space-050, 4px) var(--ds-space-100, 8px);
+  border-radius: var(--ds-border-radius-100, 4px);
+  background: var(--ds-background-disabled, #17171708);
+  border: 1px solid var(--ds-border, #0B120E24);
+  min-width: 0;
+}
+.tt-dlg-readonly .tt-dlg-secondary {
+  font-size: 14px;
+}
+.tt-dlg-error-list {
+  margin: var(--ds-space-050, 4px) 0 0;
+  padding-left: var(--ds-space-250, 20px);
+}
+.tt-dlg-footer-hint {
+  margin-right: auto;
+  color: var(--ds-text-subtlest, #6B6E76);
+  font-size: 12px;
+}
+
+/* ---- Issue picker options ---- */
+.tt-dlg-issue-option {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-space-100, 8px);
+  min-width: 0;
+}
+.tt-dlg-issue-option__key {
+  flex: none;
+  font-weight: var(--ds-font-weight-semibold, 600);
+  color: var(--ds-text, #292A2E);
+}
+.tt-dlg-issue-option__summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ds-text-subtle, #505258);
+}
