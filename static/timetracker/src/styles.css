@@ -1,130 +1,352 @@
-:root {
-  --bg: #ffffff;
-  --surface: #f4f5f7;
-  --border: #dfe1e6;
-  --text: #172b4d;
-  --subtle: #6b778c;
-  --primary: #0052cc;
-  --primary-hover: #0747a6;
-  --danger: #de350b;
-  --accent: #e9f2ff;
-  --sidebar: #fafbfc;
+/* Global page styles. Every colour, spacing and font value is a design token
+   with a light-theme fallback, so Jira's light and dark themes both work.
+   Table styles live in views/tables.css, dialog styles in components/dialogs.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-* { box-sizing: border-box; }
+html,
+body {
+  background-color: var(--ds-surface, #FFFFFF);
+  color: var(--ds-text, #292A2E);
+}
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  font-size: 14px;
+  font: var(--ds-font-body, normal 400 14px/20px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif);
+  font-family: var(--ds-font-family-body, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif);
 }
 
-.app { padding: 16px 20px; }
-.subtle { color: var(--subtle); }
-.spacer { flex: 1; }
-.row { display: flex; align-items: center; gap: 8px; }
+/* ---- Page ---- */
 
-/* ---- Layout: sidebar + main ---- */
-.layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
-.layout.collapsed { grid-template-columns: 1fr; }
-
-.sidebar {
-  border-right: 1px solid var(--border);
-  background: var(--sidebar);
-  padding: 16px 14px 28px;
-  overflow-y: auto;
-}
-.sidebar hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
-
-.main { display: flex; flex-direction: column; min-width: 0; }
-
-.topbar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 12px 16px; border-bottom: 1px solid var(--border);
-}
-.chips-bar {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 8px 16px; border-bottom: 1px solid var(--border); background: #fcfcfd;
-}
-.filter-chip {
-  background: var(--surface); border-radius: 12px; padding: 2px 10px; font-size: 13px;
-}
-.content { padding: 14px 16px 40px; overflow-x: auto; }
-
-/* ---- Fields ---- */
-.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
-.field > label { font-size: 12px; color: var(--subtle); font-weight: 700; }
-.locked {
-  border: 1px dashed var(--border); border-radius: 3px; padding: 6px 8px;
-  color: var(--subtle); background: #fff;
+.tr-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-200, 16px);
+  padding: var(--ds-space-300, 24px);
+  min-width: 0;
 }
 
-input, select {
-  border: 1px solid var(--border); border-radius: 3px; padding: 6px 8px;
-  font-size: 14px; color: var(--text); background: #fff; width: 100%;
+.tr-boot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-100, 8px);
+  min-height: 240px;
+  color: var(--ds-text-subtle, #505258);
 }
-input:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--primary); }
 
-button.btn {
-  border: none; border-radius: 3px; padding: 6px 12px; cursor: pointer;
-  background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px;
+.tr-boot-error {
+  max-width: 720px;
 }
-button.btn:hover { background: #ebecf0; }
-button.btn.primary { background: var(--primary); color: #fff; }
-button.btn.primary:hover { background: var(--primary-hover); }
-button.btn.block { width: 100%; padding: 8px; margin-top: 6px; }
-button.btn.small { padding: 3px 8px; font-size: 13px; }
-button.btn:disabled { opacity: 0.5; cursor: default; }
 
-/* ---- MultiSelect ---- */
-.ms { position: relative; }
-.ms-control {
-  display: flex; flex-wrap: wrap; gap: 4px; min-height: 34px; align-items: center;
-  border: 1px solid var(--border); border-radius: 3px; padding: 4px 6px; background: #fff; cursor: pointer;
-}
-.ms-control.disabled { background: var(--surface); cursor: not-allowed; }
-.ms-placeholder { color: var(--subtle); }
-.chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: var(--accent); border-radius: 3px; padding: 1px 6px; font-size: 13px;
-}
-.chip-x { cursor: pointer; color: var(--subtle); font-weight: 700; }
-.chip-x:hover { color: var(--danger); }
-.ms-menu {
-  position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; right: 0;
-  background: #fff; border: 1px solid var(--border); border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(9,30,66,0.15); padding: 6px;
-}
-.ms-search { margin-bottom: 6px; }
-.ms-options { max-height: 220px; overflow-y: auto; }
-.ms-option { padding: 6px 8px; border-radius: 3px; cursor: pointer; }
-.ms-option:hover { background: var(--accent); }
-.ms-empty { padding: 8px; color: var(--subtle); }
-.ms-foot { display: flex; justify-content: flex-end; margin-top: 6px; }
+/* ---- Header ---- */
 
-/* ---- Pivot table ---- */
-.pivot-wrap { overflow-x: auto; }
-table.pivot { border-collapse: collapse; min-width: 100%; }
-table.pivot th, table.pivot td {
-  padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+.tr-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-150, 12px);
 }
-table.pivot th {
-  color: var(--subtle); font-weight: 700; font-size: 12px; text-align: left;
-  position: sticky; top: 0; background: #fff;
-}
-table.pivot td.num, table.pivot th.num { text-align: right; font-variant-numeric: tabular-nums; }
-table.pivot .sticky-col {
-  position: sticky; left: 0; background: #fff; text-align: left;
-  max-width: 320px; overflow: hidden; text-overflow: ellipsis;
-}
-table.pivot tbody tr:hover td { background: #fafbfc; }
-table.pivot .total-col { border-left: 1px solid var(--border); }
-table.pivot tfoot .total-row td { font-weight: 700; border-top: 2px solid var(--border); background: #fcfcfd; }
 
-.empty { text-align: center; color: var(--subtle); padding: 40px 0; }
-.error { color: var(--danger); background: #ffebe6; padding: 8px 12px; border-radius: 3px; }
-.badge {
-  background: var(--surface); border-radius: 3px; padding: 2px 8px; font-size: 13px; color: var(--text);
+.tr-header-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-space-100, 8px);
+  min-width: 0;
+}
+
+.tr-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+/* ---- Toolbar ---- */
+
+.tr-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100, 8px);
+}
+
+.tr-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+.tr-toolbar-spacer {
+  flex: 1 1 0;
+}
+
+.tr-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-025, 2px);
+}
+
+.tr-date-range {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+}
+
+.tr-date-label {
+  min-width: 168px;
+}
+
+/* Compact inline field: small label left of a control. */
+.tr-inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-075, 6px);
+}
+
+.tr-label {
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-weight: var(--ds-font-weight-semibold, 600);
+  color: var(--ds-text-subtle, #505258);
+  white-space: nowrap;
+}
+
+.tr-select-sm {
+  width: 132px;
+}
+
+.tr-select-md {
+  width: 168px;
+}
+
+.tr-select-multi {
+  min-width: 200px;
+  max-width: 360px;
+}
+
+.tr-scope-tag {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tr-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  margin-inline-start: var(--ds-space-050, 4px);
+  padding: 0 var(--ds-space-050, 4px);
+  border-radius: var(--ds-border-radius-full, 999px);
+  background-color: var(--ds-background-brand-bold, #1868DB);
+  color: var(--ds-text-inverse, #FFFFFF);
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+/* ---- Popups ---- */
+
+.tr-popup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-150, 12px);
+  padding: var(--ds-space-200, 16px);
+  width: 320px;
+  max-width: calc(100vw - 32px);
+}
+
+.tr-popup-wide {
+  width: 360px;
+}
+
+.tr-popup-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-075, 6px);
+}
+
+.tr-popup-section-title {
+  margin: 0;
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-weight: var(--ds-font-weight-bold, 653);
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tr-preset-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ds-space-050, 4px);
+}
+
+.tr-form-row {
+  display: flex;
+  gap: var(--ds-space-100, 8px);
+}
+
+.tr-form-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tr-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-050, 4px);
+}
+
+.tr-field-help {
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: var(--ds-text-subtlest, #6B6E76);
+}
+
+.tr-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+}
+
+.tr-popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-100, 8px);
+}
+
+.tr-inline-error {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: var(--ds-text-danger, #AE2E24);
+}
+
+/* ---- Load status and summary ---- */
+
+.tr-load-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-050, 4px);
+}
+
+.tr-secondary {
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tr-failed-list {
+  margin: var(--ds-space-100, 8px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-050, 4px);
+}
+
+.tr-failed-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-100, 8px);
+}
+
+.tr-details {
+  margin: var(--ds-space-100, 8px) 0 0;
+  padding-inline-start: var(--ds-space-200, 16px);
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tr-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px) var(--ds-space-200, 16px);
+}
+
+.tr-summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-space-050, 4px);
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tr-summary-total {
+  font-weight: var(--ds-font-weight-semibold, 600);
+  color: var(--ds-text, #292A2E);
+}
+
+.tr-summary-note {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050, 4px);
+  font: var(--ds-font-body-small, normal 400 12px/16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: var(--ds-text-subtle, #505258);
+}
+
+.tr-main {
+  min-width: 0;
+}
+
+.tr-empty {
+  padding: var(--ds-space-400, 32px) 0;
+}
+
+/* ---- Saved views ---- */
+
+.tr-saved-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.tr-saved-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-100, 8px);
+  min-height: 40px;
+  padding: var(--ds-space-050, 4px) 0;
+  border-bottom: var(--ds-border-width, 1px) solid var(--ds-border, #0B120E24);
+}
+
+.tr-saved-item:last-child {
+  border-bottom: none;
+}
+
+.tr-saved-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tr-saved-name > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Utilities ---- */
+
+.tr-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visible focus for the few native controls styled here (Atlaskit handles its own). */
+:focus-visible {
+  outline-color: var(--ds-border-focused, #4688EC);
 }
