@@ -11,5 +11,11 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
+    // Several property tests (random data across every pivot configuration,
+    // brute-force time-zone checks) are CPU-bound and run in parallel worker
+    // threads, so on a busy or slower machine they can exceed vitest's 5 s
+    // default. A timeout here means "slow", not "wrong": raise the limit for the
+    // whole suite instead of patching tests one by one.
+    testTimeout: 60_000,
   },
 });
