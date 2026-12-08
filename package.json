@@ -2,8 +2,8 @@
   "name": "timetracker-for-jira",
   "version": "1.0.0",
   "private": true,
-  "description": "Internal time reporting and time logging app for Jira Cloud (Atlassian Forge)",
-  "license": "UNLICENSED",
+  "description": "Free, open-source timesheet and time tracking reports for Jira Cloud (Atlassian Forge app)",
+  "license": "MIT",
   "scripts": {
     "build:ui": "npm --prefix static/timetracker install && npm --prefix static/timetracker run build",
     "deploy": "npm run build:ui && forge deploy",
