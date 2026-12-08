@@ -22,6 +22,30 @@ repository (about ten minutes, see [Install](#install)).
 
 Current version: **1.0.0**. See [CHANGELOG.md](CHANGELOG.md).
 
+## Screenshots
+
+**Timesheet**: one column per day, colour-coded against the expected hours.
+
+![Timesheet view](docs/screenshots/timesheet.png)
+
+**Report**: a pivot of worklogs by user, project, issue, status, week and more.
+
+![Pivot report view](docs/screenshots/report.png)
+
+**Drill-down**: click any cell to see the worklogs behind it.
+
+![Worklog drill-down](docs/screenshots/drilldown.png)
+
+**Log time** without leaving the page.
+
+![Log time dialog](docs/screenshots/log-time.png)
+
+**Dark theme**, following the Jira theme.
+
+![Timesheet view in the dark theme](docs/screenshots/timesheet-dark.png)
+
+The screenshots show sample data from the built-in mock backend.
+
 ## Features
 
 - **Two pages in Jira**: a global page (**Apps > Time Report**) and a project page in
