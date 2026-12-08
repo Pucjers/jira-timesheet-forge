@@ -263,9 +263,9 @@ CHANGELOG.md                 # release notes
 
 ## Contributing
 
-Issues and pull requests are welcome. Before opening a pull request, run
-`npm run check`; everything must pass. [docs/development.md](docs/development.md)
-describes the conventions and has recipes for common changes.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, follow
+[SECURITY.md](SECURITY.md).
 
 ## License
 
